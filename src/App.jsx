@@ -1,5 +1,6 @@
 import Item from "./Item";
 import { useRef, useState } from "react";
+import "./App.css";
 
 export default function App() {
   const formRef = useRef();
@@ -32,25 +33,36 @@ export default function App() {
     );
   };
   return (
-    <div>
-      <div>
-        <h1>The note</h1>
-        <h2>Note count {`(${data.length})`}</h2>
+    <div className="app-container">
+      <div className="header-section">
+        <h1 className="header-title">To-do-List</h1>
+        <div className="note-count-wrapper">
+          <span className="note-count-label">List count</span>
+          <span className="note-count-badge">{data.filter(data=>data.done === false).length}</span>
+        </div>
         <form
+          className="form-container"
           onSubmit={(e) => {
             e.preventDefault();
             add();
             e.currentTarget.reset();
           }}
         >
-          <input type="text" ref={formRef} />
-          <button type="submit">Enter note</button>
+          <input
+            type="text"
+            className="note-input"
+            ref={formRef}
+            placeholder="Enter to-do-list"
+          />
+          <button type="submit" className="add-note-button">
+            Add List
+          </button>
         </form>
       </div>
 
-      <div>
-        <h2>Unchecked list</h2>
-        <ul>
+      <div className="list-section">
+        <h2 className="list-title">Unchecked list</h2>
+        <ul className="items-list">
           {data
             .filter((data) => data.done == false)
             .map((data) => {
@@ -60,10 +72,9 @@ export default function App() {
             })}
         </ul>
       </div>
-      <hr />
-      <div>
-        <h2>checked list</h2>
-        <ul>
+      <div className="list-section">
+        <h2 className="list-title">Checked list</h2>
+        <ul className="items-list">
           {data
             .filter((data) => data.done == true)
             .map((data) => {
